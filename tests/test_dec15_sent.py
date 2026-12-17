@@ -39,17 +39,17 @@ class Dec15Sent(unittest.TestCase):
         self.assertEqual(doc.select_one("figcaption a")["href"], E["cover_source"])
         self.assertIn("not the India rescue", doc.get_text())
         self.assertIsNotNone(soup("editions/2026-12-14.html").select_one('a[href="/editions/2026-12-15.html"]'))
-        self.assertEqual(len(doc.select('nav[aria-label="Edition navigation"] a')), 3)
+        self.assertEqual(len(doc.select('nav[aria-label="Edition navigation"] a')), 4)
 
     def test_home_and_archive_latest_and_syntax(self):
         for rel in ["index.html", "editions/index.html"]:
             raw = (R / rel).read_text()
             config = re.search(r"const SITE_CONFIG\s*=\s*(\{.*?\});", raw, re.S)
             cfg = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify((" + config[1] + ")))"], text=True))
-            self.assertEqual(cfg["editions"][0]["date"], "2026-12-15")
-            self.assertEqual(cfg["editions"][0]["image"], E["cover_url"])
+            self.assertEqual(cfg["editions"][0]["date"], "2026-12-17")
+            self.assertEqual(cfg["editions"][1]["image"], E["cover_url"])
             self.assertEqual(len([c for c in cfg["editions"] if c["date"] == "2026-12-15"]), 1)
-            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], E["cover_url"])
+            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], cfg["editions"][0]["image"])
             for script in soup(rel).select("script:not([src])"):
                 check = subprocess.run(["node", "--check"], input=script.get_text(), capture_output=True, text=True)
                 self.assertEqual(check.returncode, 0, check.stderr)
