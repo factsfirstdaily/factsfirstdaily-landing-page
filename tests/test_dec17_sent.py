@@ -43,9 +43,9 @@ class Dec17Sent(unittest.TestCase):
             raw = (R / rel).read_text()
             config = re.search(r"const SITE_CONFIG\s*=\s*(\{.*?\});", raw, re.S)
             cfg = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify((" + config[1] + ")))"], text=True))
-            self.assertEqual([x["date"] for x in cfg["editions"][:2]], ["2026-12-17", "2026-12-15"])
+            self.assertEqual([x["date"] for x in cfg["editions"][:3]], ["2026-12-18", "2026-12-17", "2026-12-15"])
             self.assertEqual(sum(x["date"] == "2026-12-17" for x in cfg["editions"]), 1)
-            self.assertEqual(cfg["editions"][0]["image"], E["cover_url"])
+            self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-17")["image"], E["cover_url"])
             for script in soup(rel).select("script:not([src])"):
                 c = subprocess.run(["node", "--check"], input=script.get_text(), capture_output=True, text=True)
                 self.assertEqual(c.returncode, 0, c.stderr)
