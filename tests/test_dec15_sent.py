@@ -46,7 +46,7 @@ class Dec15Sent(unittest.TestCase):
             raw = (R / rel).read_text()
             config = re.search(r"const SITE_CONFIG\s*=\s*(\{.*?\});", raw, re.S)
             cfg = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify((" + config[1] + ")))"], text=True))
-            self.assertEqual(cfg["editions"][0]["date"], "2026-12-18")
+            self.assertEqual(cfg["editions"][0]["date"], "2026-12-19")
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-15")["image"], E["cover_url"])
             self.assertEqual(len([c for c in cfg["editions"] if c["date"] == "2026-12-15"]), 1)
             self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], cfg["editions"][0]["image"])
