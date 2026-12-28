@@ -50,9 +50,9 @@ class Dec26Sent(unittest.TestCase):
             cfg = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify((" + cfg_text + ")))"], text=True))
             self.assertEqual([x["date"] for x in [x for x in cfg["editions"] if x["date"] <= "2026-12-26"][:10]], ["2026-12-26", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-15"])
             self.assertEqual(sum(x["date"] == "2026-12-26" for x in cfg["editions"]), 1)
-            self.assertEqual(cfg["editions"][0]["image"], E["cover_url"])
+            self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-26")["image"], E["cover_url"])
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-26")["readingTime"], "9 min read")
-            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], E["cover_url"])
+            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], soup("editions/2026-12-28.html").select_one('meta[property="og:image"]')["content"])
             for script in soup(rel).select("script:not([src])"):
                 result = subprocess.run(["node", "--check"], input=script.get_text(), capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
