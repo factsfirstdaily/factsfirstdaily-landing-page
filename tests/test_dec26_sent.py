@@ -52,7 +52,7 @@ class Dec26Sent(unittest.TestCase):
             self.assertEqual(sum(x["date"] == "2026-12-26" for x in cfg["editions"]), 1)
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-26")["image"], E["cover_url"])
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-26")["readingTime"], "9 min read")
-            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], soup("editions/2026-12-28.html").select_one('meta[property="og:image"]')["content"])
+            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], soup("editions/2026-12-30.html").select_one('meta[property="og:image"]')["content"])
             for script in soup(rel).select("script:not([src])"):
                 result = subprocess.run(["node", "--check"], input=script.get_text(), capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
