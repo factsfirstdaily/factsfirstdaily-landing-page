@@ -41,7 +41,7 @@ class Dec28Sent(unittest.TestCase):
         self.assertEqual(prior.select_one("nav a")["href"], "/editions/2026-12-26.html")
         self.assertEqual(len(prior.find_all("a", string="Next edition: December 28, 2026")), 1)
         for day in ["15", "17", "18", "19", "20", "21", "22", "23", "24", "26", "27"]:
-            self.assertEqual(soup(f"editions/2026-12-{day}.html").find("a", string="Latest edition")["href"], soup("editions/2026-12-30.html").find("a", string="Latest edition")["href"])
+            self.assertEqual(soup(f"editions/2026-12-{day}.html").find("a", string="Latest edition")["href"], soup("editions/2026-12-31.html").find("a", string="Latest edition")["href"])
 
     def test_home_archive_and_js(self):
         for rel in ["index.html", "editions/index.html"]:
@@ -52,7 +52,7 @@ class Dec28Sent(unittest.TestCase):
             self.assertEqual(sum(x["date"] == "2026-12-28" for x in cfg["editions"]), 1)
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-28")["image"], E["cover_url"])
             self.assertEqual(next(x for x in cfg["editions"] if x["date"] == "2026-12-28")["readingTime"], "13 min read")
-            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], soup("editions/2026-12-30.html").select_one('meta[property="og:image"]')["content"])
+            self.assertEqual(soup(rel).select_one('meta[property="og:image"]')["content"], soup("editions/2026-12-31.html").select_one('meta[property="og:image"]')["content"])
             for script in soup(rel).select("script:not([src])"):
                 result = subprocess.run(["node", "--check"], input=script.get_text(), capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
